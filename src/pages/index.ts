@@ -1,0 +1,9 @@
+export { BasePage } from './BasePage';
+export { HeaderComponent } from './components/HeaderComponent';
+export { LoginPage } from './LoginPage';
+export { InventoryPage } from './InventoryPage';
+export { ProductDetailsPage } from './ProductDetailsPage';
+export { CartPage } from './CartPage';
+export { CheckoutInfoPage } from './CheckoutInfoPage';
+export { CheckoutOverviewPage } from './CheckoutOverviewPage';
+export { CheckoutCompletePage } from './CheckoutCompletePage';

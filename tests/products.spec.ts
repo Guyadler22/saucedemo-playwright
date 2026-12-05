@@ -3,8 +3,8 @@ import { allProducts, products } from '../src/data/products';
 import { users } from '../src/data/users';
 import { SortOption } from '../src/types';
 
-test.describe('Products', () => {
-  test('TC-PROD-01: catalog shows all products with correct names and prices', async ({
+test.describe('Products', { tag: '@regression' }, () => {
+  test('TC-PROD-01: catalog shows all products with correct names and prices', { tag: '@smoke' }, async ({
     loggedIn,
   }) => {
     await expect(loggedIn.items).toHaveCount(allProducts.length);
@@ -17,26 +17,22 @@ test.describe('Products', () => {
 
   test('TC-PROD-02: sort by name A→Z and Z→A', async ({ loggedIn }) => {
     await loggedIn.sortBy(SortOption.NameAsc);
-    const ascending = await loggedIn.getProductNames();
-    expect(ascending).toEqual([...ascending].sort((a, b) => a.localeCompare(b)));
+    expect(await loggedIn.getProductNames()).toBeSorted('asc');
 
     await loggedIn.sortBy(SortOption.NameDesc);
-    const descending = await loggedIn.getProductNames();
-    expect(descending).toEqual([...descending].sort((a, b) => b.localeCompare(a)));
+    expect(await loggedIn.getProductNames()).toBeSorted('desc');
   });
 
   test('TC-PROD-03: sort by price low → high', async ({ loggedIn }) => {
     await loggedIn.sortBy(SortOption.PriceAsc);
 
-    const prices = await loggedIn.getProductPrices();
-    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+    expect(await loggedIn.getProductPrices()).toBeSorted('asc');
   });
 
   test('TC-PROD-04: sort by price high → low', async ({ loggedIn }) => {
     await loggedIn.sortBy(SortOption.PriceDesc);
 
-    const prices = await loggedIn.getProductPrices();
-    expect(prices).toEqual([...prices].sort((a, b) => b - a));
+    expect(await loggedIn.getProductPrices()).toBeSorted('desc');
   });
 
   test('TC-PROD-05: product details page matches the catalog card', async ({

@@ -50,4 +50,4 @@ export const test = base.extend<PageFixtures & StateFixtures>({
   },
 });
 
-export { expect } from '@playwright/test';
+export { expect } from './matchers';

@@ -89,6 +89,8 @@ Each test ID appears in the test title, so a report line maps straight back to t
 - **Stable locators:** `data-test` attributes via `getByTestId`, and role-based locators where no test ID exists.
 - **Soft assertions** where several independent checks belong to one screen (e.g. price summary).
 - **Retries:** 1 retry. Screenshots, video and trace are kept on failure.
+- **Tags:** the P1 happy path of each area is tagged `@smoke` (5 tests); all 30 tests are tagged `@regression`.
+- **CI:** the full suite runs on every push to `main` via GitHub Actions.
 
 ## 5. Risks
 

@@ -2,8 +2,8 @@ import { test, expect } from '../src/fixtures';
 import { messages } from '../src/data/messages';
 import { products } from '../src/data/products';
 
-test.describe('Logout & Navigation', () => {
-  test('TC-NAV-01: logout ends the session', async ({ loggedIn, loginPage }) => {
+test.describe('Logout & Navigation', { tag: '@regression' }, () => {
+  test('TC-NAV-01: logout ends the session', { tag: '@smoke' }, async ({ loggedIn, loginPage }) => {
     await loggedIn.header.logout();
 
     await expect(loginPage.page).toHaveURL(loginPage.urlPattern);

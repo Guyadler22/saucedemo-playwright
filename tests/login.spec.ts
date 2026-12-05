@@ -2,12 +2,12 @@ import { test, expect } from '../src/fixtures';
 import { users } from '../src/data/users';
 import { messages } from '../src/data/messages';
 
-test.describe('Login', () => {
+test.describe('Login', { tag: '@regression' }, () => {
   test.beforeEach(async ({ loginPage }) => {
     await loginPage.goto();
   });
 
-  test('TC-LOGIN-01: standard user logs in successfully', async ({
+  test('TC-LOGIN-01: standard user logs in successfully', { tag: '@smoke' }, async ({
     loginPage,
     inventoryPage,
   }) => {

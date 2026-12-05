@@ -5,8 +5,8 @@ import { messages } from '../src/data/messages';
 import { CheckoutInfo } from '../src/types';
 import { roundMoney } from '../src/utils/price';
 
-test.describe('Checkout', () => {
-  test('TC-CHK-01: complete a purchase end to end', async ({
+test.describe('Checkout', { tag: '@regression' }, () => {
+  test('TC-CHK-01: complete a purchase end to end', { tag: '@smoke' }, async ({
     loggedIn,
     cartPage,
     checkoutInfoPage,

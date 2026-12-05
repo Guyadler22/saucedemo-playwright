@@ -1,8 +1,8 @@
 import { test, expect } from '../src/fixtures';
 import { products } from '../src/data/products';
 
-test.describe('Cart', () => {
-  test('TC-CART-01: add one item', async ({ loggedIn }) => {
+test.describe('Cart', { tag: '@regression' }, () => {
+  test('TC-CART-01: add one item', { tag: '@smoke' }, async ({ loggedIn }) => {
     await loggedIn.addToCart(products.backpack.name);
 
     await expect(loggedIn.header.cartBadge).toHaveText('1');
